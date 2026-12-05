@@ -11,7 +11,7 @@ metadata:
     app.kubernetes.io/part-of: gamejams
     environment: dev
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: gamejams
