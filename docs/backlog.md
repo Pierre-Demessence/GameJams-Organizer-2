@@ -13,6 +13,7 @@ delete the line once it ships.
 - Before the first prod release, confirm the prod one-time setup in `docs/deployment.md` (1Password `gamejams-prod`, Discord prod redirect URI, `gamejams.corniland.ovh` DNS).
 - Confirm Velero backs up the Postgres PVCs and test a restore.
 - Full manual regression pass of the core flows (create jam → submit → verify → rate → results, moderation switches, stacked roles) on the current build.
+- The workflows reference actions by version tag (`actions/checkout@v4`, `docker/build-push-action@v6`), and `.github/dependabot.yml` has an empty `package-ecosystem`. A tag can be moved, and `build.yml` pushes images: pin each action to its full commit SHA with the version in a comment, and set the ecosystem to `github-actions` to keep them updated.
 
 ## Known issues
 
