@@ -11,7 +11,7 @@ metadata:
     app.kubernetes.io/part-of: gamejams
     environment: prod
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: gamejams
@@ -99,20 +99,6 @@ spec:
     - name: http
       port: 3000
       targetPort: http
----
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
-  name: gamejams
-  namespace: gamejams-prod
-  labels:
-    app.kubernetes.io/name: gamejams
-    app.kubernetes.io/part-of: gamejams
-spec:
-  minAvailable: 1
-  selector:
-    matchLabels:
-      app.kubernetes.io/name: gamejams
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
